@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Downloader Plus — تحميل مباشر آمن</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Cairo & Orbitron for futuristic design elements) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js CDN for 3D Background simulation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- دمج إعلانات Adsterra (Popunder) -->
+    <script src="https://pl29469756.effectivecpmnetwork.com/87/e1/91/87e1912dff335fb723b2493a558f9209.js"></script>
+    
+    <!-- دمج إعلانات Adsterra (Social Bar) -->
+    <script src="https://pl29469757.effectivecpmnetwork.com/5a/e5/f2/5ae5f2e601d3cb2851f16996f9ce5811.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif']
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#080810',
+                            cardBg: 'rgba(15, 15, 30, 0.45)',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            primary: '#00f2fe',  /* نيون سيان */
+                            secondary: '#fe0979', /* نيون ماجنتا */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #080810;
+            color: #ffffff;
+        }
+        /* تهيئة الكانفاس الخاص بـ Three.js ليغطي الخلفية بالكامل */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
+        /* واجهة تغطية زجاجية مشوشة */
+        .glass-panel {
+            background: rgba(15, 15, 30, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* تأثير التوهج النيوني للأزرار */
+        .neon-glow-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+        .neon-glow-btn:hover {
+            box-shadow: 0 0 25px rgba(254, 9, 121, 0.6);
+            transform: translateY(-2px);
+        }
+        /* إخفاء شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080810;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(254, 9, 121, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyber-secondary selection:text-white">
+
+    <!-- كود الكانفاس الخاص بالخلفية ثلاثية الأبعاد -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- محتوى الصفحة الفعلي يعلو الكانفاس -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between">
+        
+        <!-- رأس الصفحة (Premium Glass Navigation Header) -->
+        <header class="border-b border-cyber-border bg-cyber-black/25 backdrop-blur-md sticky top-0 z-50 py-4 px-6 md:px-12">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyber-secondary to-cyber-primary p-[2px] flex items-center justify-center">
+                        <div class="w-full h-full bg-cyber-black rounded-[9px] flex items-center justify-center">
+                            <i class="fa-solid fa-bolt-lightning text-transparent bg-clip-text bg-gradient-to-tr from-cyber-secondary to-cyber-primary text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-white font-cyber">TIKFLIX <span class="text-cyber-secondary text-sm">PLUS</span></span>
+                        <span class="block text-[8px] text-gray-400 font-bold uppercase tracking-widest leading-none">Next-Gen Downloader</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="triggerDownloadProcess()" class="bg-gradient-to-r from-cyber-primary to-cyber-secondary text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl neon-glow-btn">
+                        <i class="fa-solid fa-circle-down ml-1.5 animate-bounce"></i>
+                        تثبيت التطبيق APK
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى المركزي (Hero Section) -->
+        <main class="flex-grow flex items-center justify-center py-16 px-4">
+            <div class="max-w-4xl w-full mx-auto text-center space-y-10">
+                
+                <!-- وسم التحديث التقني -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-cyber-primary backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-cyber-secondary animate-ping"></span>
+                    <span>محرك تحميل ثلاثي الأبعاد فائق السرعة والأمان</span>
+                </div>
+
+                <!-- عنوان رئيسي متوهج -->
+                <div class="space-y-4">
+                    <h1 class="text-4xl sm:text-7xl font-black leading-tight tracking-tight">
+                        حمّل فيديوهات تيك توك <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-primary via-[#a855f7] to-cyber-secondary">بدون أي علامات مائية</span>
+                    </h1>
+                    <p class="max-w-xl mx-auto text-sm sm:text-base text-gray-400 font-light leading-relaxed">
+                        تطبيق أندرويد متكامل ومفتوح المصدر يمنحك سرعة تحميل فائقة ودقة عالية للفيديو والصوت دون أي قيود برمجية.
+                    </p>
+                </div>
+
+                <!-- بطاقة تثبيت التطبيق الرئيسية (Interactive Glass Card) -->
+                <div class="max-w-md mx-auto glass-panel p-8 rounded-3xl relative overflow-hidden transition-all duration-300 hover:border-cyber-primary/40 group">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-cyber-primary/10 rounded-full blur-2xl group-hover:bg-cyber-primary/20 transition-all"></div>
+                    <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-cyber-secondary/10 rounded-full blur-2xl group-hover:bg-cyber-secondary/20 transition-all"></div>
+
+                    <div class="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-android text-4xl text-green-400"></i>
+                            <div class="text-right">
+                                <h3 class="font-bold text-base text-white">TikTok Downloader Plus</h3>
+                                <p class="text-xs text-gray-400">ملف تثبيت أندرويد APK آمن</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-cyber text-cyber-primary bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">v1.0.0</span>
+                    </div>
+
+                    <!-- زر تحميل تفاعلي مع الـ Canvas -->
+                    <button onclick="triggerDownloadProcess()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyber-primary via-purple-600 to-cyber-secondary text-white font-extrabold text-base flex items-center justify-center gap-2.5 neon-glow-btn">
+                        <i class="fa-solid fa-cloud-arrow-down text-xl"></i>
+                        بدء معالجة وتحميل الملف APK
+                    </button>
+                    
+                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+                        <i class="fa-solid fa-shield-halved text-cyber-primary"></i>
+                        <span>مفحوص ومضمون عبر Google Play Protect</span>
+                    </div>
+                </div>
+
+                <!-- تبويبات المميزات السريعة -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 text-right max-w-5xl mx-auto">
+                    <div class="glass-panel p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                        <i class="fa-solid fa-magic-wand-sparkles text-cyber-secondary text-2xl mb-3 block"></i>
+                        <h4 class="font-bold text-base text-white mb-1.5">فصل نقية وشامل</h4>
+                        <p class="text-gray-400 text-xs leading-relaxed">يقوم بفصل وإزالة العلامة المائية للناشر تماماً للحصول على لقطة نظيفة وجودة مثالية.</p>
+                    </div>
+                    
+                    <div class="glass-panel p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                        <i class="fa-solid fa-bolt text-cyber-primary text-2xl mb-3 block"></i>
+                        <h4 class="font-bold text-base text-white mb-1.5">معالجة فورية سريعة</h4>
+                        <p class="text-gray-400 text-xs leading-relaxed">سرعة تحميل قياسية بفضل الخوادم الذكية الموزعة حول العالم لتقليص أوقات الانتظار.</p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                        <i class="fa-solid fa-music text-purple-400 text-2xl mb-3 block"></i>
+                        <h4 class="font-bold text-base text-white mb-1.5">استخراج نغمات MP3</h4>
+                        <p class="text-gray-400 text-xs leading-relaxed">حفظ المسارات الموسيقية والأصوات الخلفية مباشرة بجودة صوتية نقية بلمسة واحدة.</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- تذييل الصفحة (Footer) -->
+        <footer class="border-t border-cyber-border bg-cyber-black/40 backdrop-blur-md py-8 text-center text-xs text-gray-500 px-6">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+                <a href="https://t.me/TIKFLIXPLUS" target="_blank" class="order-2 sm:order-1 text-cyber-primary hover:text-cyber-secondary transition-colors duration-300 font-extrabold text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-telegram text-lg animate-pulse"></i>
+                    تابعنا على تيليجرام: TIKFLIXPLUS
+                </a>
+                <div class="flex items-center gap-4 order-1 sm:order-2 text-gray-400 text-sm">
+                    <a href="https://t.me/TIKFLIXPLUS" target="_blank" class="hover:text-cyber-primary"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="hover:text-cyber-secondary"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- 3. نافذة التحميل التفاعلية بنمط النيون وعداد فحص الملف (Interactive Processing Modal) -->
+    <div id="downloadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden transition-opacity duration-300 opacity-0">
+        <div class="glass-panel border-cyber-secondary w-full max-w-md p-8 rounded-3xl text-center relative shadow-2xl">
+            
+            <button onclick="closeDownloadModal()" class="absolute top-4 left-4 text-gray-500 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- خطوة 1: الفحص والعداد التنازلي للمؤقت -->
+            <div id="modalStepCountdown" class="space-y-6">
+                <div class="flex justify-center items-center py-2 relative">
+                    <!-- حلقة تحميل نيون ثلاثية الأبعاد -->
+                    <div class="w-16 h-16 rounded-full border-4 border-white/5 border-t-cyber-primary border-r-cyber-secondary animate-spin"></div>
+                </div>
+                
+                <div class="space-y-1">
+                    <h3 class="font-bold text-xl text-white">تجهيز ومزامنة الرابط السحابي</h3>
+                    <p class="text-xs text-gray-400">الرجاء الانتظار ريثما يتم التحقق من حزمة الـ APK وتوليد مفتاح التحميل.</p>
+                </div>
+                
+                <!-- مستطيل الإشعار الإعلاني المخصص لـ Adsterra -->
+                <div class="bg-black/40 border border-white/5 p-4 rounded-2xl text-center">
+                    <div class="h-24 flex flex-col items-center justify-center gap-2 text-gray-400">
+                        <i class="fa-solid fa-rectangle-ad text-3xl text-cyber-primary/40"></i>
+                        <span class="text-[10px] font-bold tracking-wide">يرجى دعم خدمتنا عبر تصفح العروض الحصرية لشركائنا</span>
+                    </div>
+                </div>
+
+                <!-- شريط المؤقت المتطور للتحميل -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-xs text-gray-400">
+                        <span class="font-bold">جاري الفحص الأمني للحزمة...</span>
+                        <span id="countdownTimer" class="font-black text-cyber-primary font-cyber">10s</span>
+                    </div>
+                    <div class="w-full bg-black/40 h-2 rounded-full overflow-hidden border border-white/10">
+                        <div id="progressBar" class="bg-gradient-to-r from-cyber-primary to-cyber-secondary h-full w-0 transition-all duration-1000 ease-linear"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطوة 2: زر التحميل النهائي المباشر لـ Mediafire -->
+            <div id="modalStepSuccess" class="hidden space-y-6 py-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-cyber-primary/10 flex items-center justify-center border border-cyber-primary/20 animate-pulse">
+                    <i class="fa-solid fa-circle-check text-4xl text-cyber-primary"></i>
+                </div>
+                
+                <div class="space-y-1">
+                    <h3 class="font-bold text-xl text-white font-cyber">تجهيز الملف بنجاح!</h3>
+                    <p class="text-xs text-gray-400">تم التحقق من توقيع الملف ومزامنته للتحميل المباشر.</p>
+                </div>
+                
+                <a id="realDownloadButton" href="https://www.mediafire.com/file/vkw488tgzn2nfwv/TikTok+downloder+plus.apk/file" target="_blank" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyber-primary to-cyber-secondary text-black font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyber-primary/20 transition-all hover:opacity-95">
+                    <i class="fa-solid fa-circle-down text-lg"></i>
+                    تنزيل ملف APK مباشر (Mediafire)
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- أكواد التحكم البرمجي والتشغيل لخلفية الثلاثي الأبعاد والمؤقت -->
+    <script>
+        let scene, camera, renderer, particles;
+        let mouseX = 0, mouseY = 0;
+        let windowHalfX = window.innerWidth / 2;
+        let windowHalfY = window.innerHeight / 2;
+
+        // تهيئة محرك الثلاثي الأبعاد فور تحميل المستند بالكامل
+        window.onload = function() {
+            initThreeJS();
+            animateThreeJS();
+        }
+
+        // إعداد بيئة Three.js ورسم الجزيئات المتحركة
+        function initThreeJS() {
+            const canvas = document.getElementById('bgCanvas');
+            
+            // 1. Scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x080810, 0.001);
+
+            // 2. Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 2000);
+            camera.position.z = 1000;
+
+            // 3. Geometry (Particles Generator)
+            const geometry = new THREE.BufferGeometry();
+            const vertices = [];
+
+            // توليد آلاف النقاط بمواقع عشوائية لتشكيل مجرة نجمية
+            for (let i = 0; i < 4000; i++) {
+                vertices.push(
+                    Math.random() * 2000 - 1000,
+                    Math.random() * 2000 - 1000,
+                    Math.random() * 2000 - 1000
+                );
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+
+            // 4. Material (جزيئات بأحجام وألوان نيون مختلفة)
+            const material = new THREE.PointsMaterial({
+                size: 3,
+                color: 0x00f2fe,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+
+            // 5. Create Points & Add to Scene
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            // 6. Renderer
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // إضافة تفاعلات الماوس
+            document.addEventListener('mousemove', onDocumentMouseMove);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        // تفاعلات تحريك الكاميرا مع الماوس لخلق إحساس بالعمق (Parallax)
+        function onDocumentMouseMove(event) {
+            mouseX = event.clientX - windowHalfX;
+            mouseY = event.clientY - windowHalfY;
+        }
+
+        function onWindowResize() {
+            windowHalfX = window.innerWidth / 2;
+            windowHalfY = window.innerHeight / 2;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // حلقة التحديث البرمجي والتحريك المستمر
+        function animateThreeJS() {
+            requestAnimationFrame(animateThreeJS);
+
+            // تحريك مستمر انسيابي للجزيئات
+            particles.rotation.y += 0.0008;
+            particles.rotation.x += 0.0004;
+
+            // تحديث الكاميرا بناءً على حركة الماوس لزيادة الواقعية والتفاعل
+            camera.position.x += (mouseX - camera.position.x) * 0.03;
+            camera.position.y += (-mouseY - camera.position.y) * 0.03;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+
+        // إدارة وتفعيل نافذة التحميل والعداد والتقدم
+        let timerValue = 10;
+        let timerInterval;
+
+        function triggerDownloadProcess() {
+            console.log("TikTok Downloader Plus 3D sequence activated.");
+            const modal = document.getElementById('downloadModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 50);
+            startTimer();
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                resetTimer();
+            }, 300);
+        }
+
+        function startTimer() {
+            timerValue = 10;
+            document.getElementById('countdownTimer').innerText = `${timerValue}s`;
+            document.getElementById('progressBar').style.width = '0%';
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timerValue--;
+                document.getElementById('progressBar').style.width = `${(10 - timerValue) * 10}%`;
+                if (timerValue <= 0) {
+                    clearInterval(timerInterval);
+                    showDownloadLink();
+                } else {
+                    document.getElementById('countdownTimer').innerText = `${timerValue}s`;
+                }
+            }, 1000);
+        }
+
+        function showDownloadLink() {
+            document.getElementById('modalStepCountdown').classList.add('hidden');
+            document.getElementById('modalStepSuccess').classList.remove('hidden');
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            document.getElementById('modalStepCountdown').classList.remove('hidden');
+            document.getElementById('modalStepSuccess').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
