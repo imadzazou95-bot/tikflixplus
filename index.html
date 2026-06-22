@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Platform Video Downloader Pro</title>
-    <!-- Tailwind CSS -->
+    <title>منصة تحميل الفيديوهات الذكية</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo & Inter -->
+    <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -19,7 +19,16 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
                     }
                 }
             }
@@ -27,42 +36,45 @@
     </script>
     <style>
         body {
+            font-family: 'Cairo', sans-serif;
             transition: background-color 0.3s, color 0.3s;
         }
-        /* Custom transitions for multilingual layout shifting */
-        .dir-ltr { direction: ltr; }
-        .dir-rtl { direction: rtl; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
 
     <!-- Header / Navigation -->
     <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            
-            <!-- Logo Section -->
             <div class="flex items-center gap-3">
-                <div class="bg-gradient-to-tr from-indigo-600 to-blue-600 p-2.5 rounded-xl text-white shadow-lg shadow-blue-500/30">
+                <div class="bg-gradient-to-tr from-blue-600 to-indigo-600 p-2.5 rounded-xl text-white shadow-lg shadow-blue-500/30">
                     <i class="fa-solid fa-cloud-arrow-down text-xl"></i>
                 </div>
-                <span id="logo-text" class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">سحب و تحميل</span>
+                <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">سحب و تحميل</span>
             </div>
             
-            <!-- Settings Actions (Language & Theme) -->
-            <div class="flex items-center gap-3">
-                
-                <!-- Language Switcher Dropdown -->
-                <div class="relative">
-                    <select id="lang-selector" onchange="changeLanguage(this.value)" class="appearance-none bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-transparent hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-200 px-4 py-2 pr-8 rounded-xl font-semibold text-sm cursor-pointer transition-all focus:outline-none">
-                        <option value="ar">العربية (AR)</option>
-                        <option value="en">English (EN)</option>
-                        <option value="fr">Français (FR)</option>
-                    </select>
-                    <div class="absolute inset-y-0 left-2 flex items-center pointer-events-none text-slate-500 dark:text-slate-400">
-                        <i class="fa-solid fa-globe text-xs"></i>
-                    </div>
-                </div>
-
+            <div class="flex items-center gap-4">
                 <!-- Toggle Theme Button -->
                 <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-slate-600 dark:text-slate-300" title="تغيير المظهر">
                     <i id="theme-toggle-dark-icon" class="hidden fa-solid fa-moon text-lg"></i>
@@ -77,46 +89,51 @@
         
         <!-- Hero Section -->
         <div class="text-center max-w-3xl mx-auto mb-12">
-            <h1 id="hero-title" class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
                 حمل فيديوهاتك المفضلة بضغطة زر واحدة
             </h1>
-            <p id="hero-desc" class="text-slate-500 dark:text-slate-400 text-lg">
+            <p class="text-slate-500 dark:text-slate-400 text-lg">
                 أداة سريعة ومجانية لتحميل الفيديوهات بجودة عالية من مختلف منصات التواصل الاجتماعي. فقط الصق رابط الفيديو وابدأ التحميل.
             </p>
         </div>
 
         <!-- Platform Selector Tabs -->
-        <div class="mb-8 max-w-3xl mx-auto">
+        <div class="mb-8 max-w-4xl mx-auto">
             <div class="bg-white dark:bg-slate-800 p-2 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-700/50 flex flex-wrap gap-2 justify-center">
-                
                 <!-- Instagram -->
-                <button onclick="switchPlatform('instagram')" id="tab-instagram" class="platform-tab flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/20">
+                <button onclick="switchPlatform('instagram')" id="tab-instagram" class="platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/20">
                     <i class="fa-brands fa-instagram text-lg"></i>
-                    <span class="tab-label">إنستغرام</span>
+                    <span>إنستغرام</span>
                 </button>
                 
                 <!-- TikTok -->
-                <button onclick="switchPlatform('tiktok')" id="tab-tiktok" class="platform-tab flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
+                <button onclick="switchPlatform('tiktok')" id="tab-tiktok" class="platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
                     <i class="fa-brands fa-tiktok text-lg"></i>
-                    <span class="tab-label">تيك توك</span>
+                    <span>تيك توك</span>
                 </button>
 
                 <!-- Facebook -->
-                <button onclick="switchPlatform('facebook')" id="tab-facebook" class="platform-tab flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
+                <button onclick="switchPlatform('facebook')" id="tab-facebook" class="platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
                     <i class="fa-brands fa-facebook text-lg"></i>
-                    <span class="tab-label">فيسبوك</span>
+                    <span>فيسبوك</span>
                 </button>
 
                 <!-- YouTube -->
-                <button onclick="switchPlatform('youtube')" id="tab-youtube" class="platform-tab flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
+                <button onclick="switchPlatform('youtube')" id="tab-youtube" class="platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
                     <i class="fa-brands fa-youtube text-lg"></i>
-                    <span class="tab-label">يوتيوب</span>
+                    <span>يوتيوب</span>
+                </button>
+
+                <!-- Twitter / X -->
+                <button onclick="switchPlatform('twitter')" id="tab-twitter" class="platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300">
+                    <i class="fa-brands fa-x-twitter text-lg"></i>
+                    <span>تويتر (X)</span>
                 </button>
             </div>
         </div>
 
         <!-- Main Downloader Card -->
-        <div class="max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-slate-100 dark:shadow-none border border-slate-200/60 dark:border-slate-700/50 p-6 md:p-8 mb-12">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-slate-100 dark:shadow-none border border-slate-200/60 dark:border-slate-700/50 p-6 md:p-8 mb-12">
             
             <!-- Dynamic Platform Header -->
             <div class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100 dark:border-slate-700/50">
@@ -125,7 +142,7 @@
                 </div>
                 <div>
                     <h2 class="text-xl font-bold flex items-center gap-2">
-                        <span id="platform-tool-prefix">أداة تحميل من</span>
+                        <span>أداة تحميل من</span>
                         <span id="platform-name" class="text-pink-500">إنستغرام</span>
                     </h2>
                     <p id="platform-desc" class="text-sm text-slate-400 dark:text-slate-400">تحميل الفيديوهات، الريلز (Reels)، والصور بجميع الجودات المتوفرة.</p>
@@ -135,9 +152,9 @@
             <!-- Input Form -->
             <form id="download-form" onsubmit="handleDownload(event)" class="space-y-6">
                 <div>
-                    <label id="input-label" for="video-url" class="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">أدخل رابط الفيديو هنا:</label>
+                    <label for="video-url" class="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">أدخل رابط الفيديو هنا:</label>
                     <div class="relative">
-                        <div id="link-icon-dir" class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
                             <i class="fa-solid fa-link text-lg"></i>
                         </div>
                         <input 
@@ -153,9 +170,9 @@
                 <div class="flex flex-col sm:flex-row gap-4">
                     <button type="submit" class="flex-grow bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-300 shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-circle-down text-lg"></i>
-                        <span id="btn-fetch-text">جلب ومعالجة الفيديو</span>
+                        <span>جلب ومعالجة الفيديو</span>
                     </button>
-                    <button type="button" onclick="clearInput()" id="btn-clear-text" class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 font-semibold py-4 px-6 rounded-2xl transition-all duration-300">
+                    <button type="button" onclick="clearInput()" class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 font-semibold py-4 px-6 rounded-2xl transition-all duration-300">
                         مسح الرابط
                     </button>
                 </div>
@@ -164,30 +181,30 @@
             <!-- Loading State -->
             <div id="loading-state" class="hidden mt-8 text-center py-8">
                 <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mb-4"></div>
-                <p id="loading-text" class="text-slate-600 dark:text-slate-400 font-semibold">جاري الاتصال بالخادم وجلب معلومات الفيديو...</p>
-                <p id="loading-sub" class="text-xs text-slate-400 mt-1">قد يستغرق ذلك بضع ثوانٍ</p>
+                <p class="text-slate-600 dark:text-slate-400 font-semibold">جاري الاتصال بالخادم وجلب معلومات الفيديو...</p>
+                <p class="text-xs text-slate-400 mt-1">قد يستغرق ذلك بضع ثوانٍ</p>
             </div>
 
             <!-- Error Message State -->
             <div id="error-state" class="hidden mt-8 p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 rounded-2xl flex items-start gap-3 text-red-600 dark:text-red-400">
                 <i class="fa-solid fa-triangle-exclamation text-xl mt-0.5"></i>
-                <div class="flex-grow">
-                    <h4 id="error-title" class="font-bold">فشل في جلب الفيديو</h4>
+                <div>
+                    <h4 class="font-bold">فشل في جلب الفيديو</h4>
                     <p id="error-message" class="text-sm mt-1">تأكد من صحة الرابط أو حاول مرة أخرى لاحقاً.</p>
                 </div>
             </div>
 
             <!-- Result Card (Success State) -->
-            <div id="result-state" class="hidden mt-8 p-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 rounded-3xl">
+            <div id="result-state" class="hidden mt-8 p-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 rounded-3xl animate-fade-in">
                 <h3 class="text-lg font-bold mb-4 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                     <i class="fa-solid fa-circle-check text-green-500 text-xl"></i>
-                    <span id="result-ready-text">الفيديو جاهز للتحميل!</span>
+                    <span>الفيديو جاهز للتحميل!</span>
                 </h3>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Thumbnail -->
+                    <!-- Thumbnail/Preview -->
                     <div class="md:col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-square bg-black flex items-center justify-center">
-                        <img id="video-thumbnail" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500" alt="Video Preview" class="w-full h-full object-cover opacity-80 animate-pulse">
+                        <img id="video-thumbnail" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500" alt="Video Preview" class="w-full h-full object-cover opacity-80">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <span class="w-12 h-12 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white text-lg">
                                 <i class="fa-solid fa-play"></i>
@@ -195,22 +212,39 @@
                         </div>
                     </div>
 
-                    <!-- Video Details & Download Links -->
+                    <!-- Video Details & Download Options -->
                     <div class="md:col-span-2 flex flex-col justify-between space-y-4">
                         <div>
-                            <span id="result-platform-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 dark:bg-pink-950/50 text-pink-600 dark:text-pink-400 uppercase">Instagram</span>
-                            <h4 id="video-title" class="text-base font-bold mt-2 text-slate-800 dark:text-slate-100 line-clamp-2">عنوان الفيديو الافتراضي...</h4>
-                            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-4">
-                                <span><i class="fa-regular fa-clock"></i> <span id="lbl-duration">المدة</span>: <span id="video-duration">01:15</span></span>
-                                <span><i class="fa-regular fa-eye"></i> <span id="lbl-views">المشاهدات</span>: <span id="video-views">10K</span></span>
+                            <span id="result-platform" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 dark:bg-pink-950/50 text-pink-600 dark:text-pink-400 uppercase">Instagram</span>
+                            <h4 id="video-title" class="text-base font-bold mt-2 text-slate-800 dark:text-slate-100 line-clamp-2">عنوان الفيديو المجلوب يظهر هنا لمحة عن المحتوى...</h4>
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-2">
+                                <span><i class="fa-regular fa-clock"></i> المدة: <span id="video-duration">0:45</span></span>
+                                <span>•</span>
+                                <span><i class="fa-regular fa-eye"></i> المشاهدات: <span id="video-views">1.2K</span></span>
                             </p>
                         </div>
 
-                        <!-- Action Buttons -->
-                        <div class="space-y-2">
-                            <div id="lbl-download-options" class="text-sm font-semibold text-slate-600 dark:text-slate-300">خيارات التحميل المتاحة:</div>
+                        <!-- Action Download Buttons -->
+                        <div class="space-y-3">
+                            <div class="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">خيارات التحميل المتاحة:</div>
+                            
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="download-links-container">
-                                <!-- Dynamic download links injected here -->
+                                <!-- Dynamic download links will be injected here -->
+                                <a id="btn-download-high" href="#" target="_blank" download class="flex items-center justify-between p-3 bg-green-600 hover:bg-green-700 text-white rounded-xl transition-all font-semibold text-sm">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>تحميل بجودة عالية (HD)</span>
+                                    </span>
+                                    <span class="text-xs bg-black/20 px-2 py-0.5 rounded">MP4</span>
+                                </a>
+                                
+                                <a id="btn-download-low" href="#" target="_blank" download class="flex items-center justify-between p-3 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl transition-all font-semibold text-sm">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>تحميل بجودة عادية (SD)</span>
+                                    </span>
+                                    <span class="text-xs bg-black/10 dark:bg-black/20 px-2 py-0.5 rounded">MP4</span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -220,23 +254,23 @@
         </div>
 
         <!-- How It Works & Help Section -->
-        <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-700/50">
-                <div class="w-10 h-10 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center text-lg font-bold mb-4">1</div>
-                <h3 id="step1-title" class="font-bold text-lg mb-2">انسخ الرابط</h3>
-                <p id="step1-desc" class="text-sm text-slate-500 dark:text-slate-400">افتح منصة التواصل التي تريدها، وانسخ رابط المنشور أو الفيديو.</p>
+                <div class="w-10 h-10 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center text-lg font-bold mb-4">١</div>
+                <h3 class="font-bold text-lg mb-2">انسخ الرابط</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">افتح منصة التواصل التي تريدها، وانسخ رابط المنشور أو الفيديو من شريط العنوان أو خيار المشاركة.</p>
             </div>
             
             <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-700/50">
-                <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center text-lg font-bold mb-4">2</div>
-                <h3 id="step2-title" class="font-bold text-lg mb-2">الصق الرابط</h3>
-                <p id="step2-desc" class="text-sm text-slate-500 dark:text-slate-400">اختر المنصة الصحيحة، الصق الرابط في الحقل واضغط على زر المعالجة.</p>
+                <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center text-lg font-bold mb-4">٢</div>
+                <h3 class="font-bold text-lg mb-2">الصق الرابط</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">اختر المنصة الصحيحة من التبويبات بالأعلى، الصق الرابط في الحقل واضغط على زر المعالجة.</p>
             </div>
 
             <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-700/50">
-                <div class="w-10 h-10 bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center text-lg font-bold mb-4">3</div>
-                <h3 id="step3-title" class="font-bold text-lg mb-2">حمل الفيديو</h3>
-                <p id="step3-desc" class="text-sm text-slate-500 dark:text-slate-400">اختر جودة التحميل المناسبة، وسيتم حفظ الفيديو مباشرة في جهازك.</p>
+                <div class="w-10 h-10 bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center text-lg font-bold mb-4">٣</div>
+                <h3 class="font-bold text-lg mb-2">حمل الفيديو</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">اختر دقة وجودة التحميل التي تناسب جهازك، وسيتم حفظ الفيديو مباشرة في الاستوديو أو التنزيلات.</p>
             </div>
         </div>
 
@@ -245,7 +279,7 @@
     <!-- Footer -->
     <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p id="footer-text" class="text-sm text-slate-500 dark:text-slate-400">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
                 جميع الحقوق محفوظة &copy; 2026. تم التطوير للاستخدام القانوني والشخصي للفيديوهات.
             </p>
             <div class="flex justify-center gap-6 mt-4 text-slate-400">
@@ -257,268 +291,120 @@
         </div>
     </footer>
 
-    <!-- JavaScript - Dynamic Multilingual Logic -->
+    <!-- JavaScript & Integration Logic -->
     <script>
-        // --- 1. ترجمات النظام الكاملة (عربي، إنجليزي، فرنسي) ---
-        const dictionary = {
-            ar: {
-                logoText: "سحب و تحميل",
-                heroTitle: "حمل فيديوهاتك المفضلة بضغطة زر واحدة",
-                heroDesc: "أداة سريعة ومجانية لتحميل الفيديوهات بجودة عالية من مختلف منصات التواصل الاجتماعي. فقط الصق رابط الفيديو وابدأ التحميل.",
-                platformToolPrefix: "أداة تحميل من",
-                inputLabel: "أدخل رابط الفيديو هنا:",
-                btnFetch: "جلب ومعالجة الفيديو",
-                btnClear: "مسح الرابط",
-                loading: "جاري الاتصال بالخادم وجلب معلومات الفيديو...",
-                loadingSub: "قد يستغرق ذلك بضع ثوانٍ",
-                errorTitle: "فشل في جلب الفيديو",
-                errorMessage: "تأكد من صحة الرابط أو حاول مرة أخرى لاحقاً.",
-                resultReady: "الفيديو جاهز للتحميل!",
-                duration: "المدة",
-                views: "المشاهدات",
-                downloadOptions: "خيارات التحميل المتاحة:",
-                highQuality: "تحميل بجودة عالية (HD)",
-                lowQuality: "تحميل بجودة عادية (SD)",
-                step1Title: "١. انسخ الرابط",
-                step1Desc: "افتح منصة التواصل التي تريدها، وانسخ رابط المنشور أو الفيديو.",
-                step2Title: "٢. الصق الرابط",
-                step2Desc: "اختر المنصة الصحيحة، الصق الرابط في الحقل واضغط على زر المعالجة.",
-                step3Title: "٣. حمل الفيديو",
-                step3Desc: "اختر جودة التحميل المناسبة، وسيتم حفظ الفيديو مباشرة في جهازك.",
-                footerText: "جميع الحقوق محفوظة © 2026. تم التطوير للاستخدام القانوني والشخصي للفيديوهات.",
-                platforms: {
-                    instagram: { name: "إنستغرام", desc: "تحميل الفيديوهات، الريلز (Reels)، والصور بجميع الجودات المتوفرة." },
-                    tiktok: { name: "تيك توك", desc: "تحميل فيديوهات تيك توك بدون العلامة المائية الأصلية." },
-                    facebook: { name: "فيسبوك", desc: "تحميل فيديوهات الفيسبوك العامة بجودة عالية HD وجودة عادية SD." },
-                    youtube: { name: "يوتيوب", desc: "تحميل الفيديوهات بجودات متعددة أو استخراج الصوت بصيغة MP3." }
-                }
-            },
-            en: {
-                logoText: "Pull & Load",
-                heroTitle: "Download Your Favorite Videos Instantly",
-                heroDesc: "Fast, free, and easy tool to download high-quality videos from various social networks. Simply paste the link to start.",
-                platformToolPrefix: "Downloader for",
-                inputLabel: "Paste video URL here:",
-                btnFetch: "Fetch & Process Video",
-                btnClear: "Clear Link",
-                loading: "Connecting to server and retrieving video information...",
-                loadingSub: "This may take a few seconds",
-                errorTitle: "Failed to Fetch Video",
-                errorMessage: "Please check the URL syntax or try again later.",
-                resultReady: "Video is Ready for Download!",
-                duration: "Duration",
-                views: "Views",
-                downloadOptions: "Available Download Options:",
-                highQuality: "Download High Quality (HD)",
-                lowQuality: "Download Normal Quality (SD)",
-                step1Title: "1. Copy Link",
-                step1Desc: "Open your preferred social media platform and copy the post or video link.",
-                step2Title: "2. Paste Link",
-                step2Desc: "Select the correct platform tab, paste the link into the field, and hit Fetch.",
-                step3Title: "3. Download",
-                step3Desc: "Choose your preferred video quality, and the download will start instantly.",
-                footerText: "All Rights Reserved &copy; 2026. Intended for personal and legal media usage.",
-                platforms: {
-                    instagram: { name: "Instagram", desc: "Download Instagram videos, reels, and photos easily." },
-                    tiktok: { name: "TikTok", desc: "Save TikTok videos without original watermark in high quality." },
-                    facebook: { name: "Facebook", desc: "Retrieve public Facebook videos in HD and SD formats." },
-                    youtube: { name: "YouTube", desc: "Download YouTube clips in multiple formats or convert to MP3." }
-                }
-            },
-            fr: {
-                logoText: "Tirer & Charger",
-                heroTitle: "Téléchargez Vos Vidéos Préférées",
-                heroDesc: "Outil rapide et gratuit pour télécharger des vidéos de haute qualité à partir de divers réseaux sociaux. Collez le lien pour démarrer.",
-                platformToolPrefix: "Téléchargement depuis",
-                inputLabel: "Entrez le lien de la vidéo ici :",
-                btnFetch: "Analyser la Vidéo",
-                btnClear: "Effacer",
-                loading: "Connexion au serveur et traitement de la vidéo...",
-                loadingSub: "Cela peut prendre quelques secondes",
-                errorTitle: "Échec du décodage",
-                errorMessage: "Vérifiez que le lien est correct ou réessayez plus tard.",
-                resultReady: "Vidéo prête au téléchargement !",
-                duration: "Durée",
-                views: "Vues",
-                downloadOptions: "Options de téléchargement disponibles :",
-                highQuality: "Télécharger Haute Qualité (HD)",
-                lowQuality: "Télécharger Qualité Standard (SD)",
-                step1Title: "1. Copier le lien",
-                step1Desc: "Ouvrez votre réseau social et copiez le lien de la publication ou vidéo.",
-                step2Title: "2. Coller le lien",
-                step2Desc: "Choisissez la bonne plateforme, collez le lien dans le champ et lancez l'analyse.",
-                step3Title: "3. Télécharger",
-                step3Desc: "Sélectionnez la qualité désirée, et le fichier sera enregistré sur votre appareil.",
-                footerText: "Tous droits réservés &copy; 2026. Développé pour un usage de médias légal et privé.",
-                platforms: {
-                    instagram: { name: "Instagram", desc: "Téléchargez des vidéos, reels et images Instagram en un clic." },
-                    tiktok: { name: "TikTok", desc: "Enregistrez des vidéos TikTok sans filigrane d'origine." },
-                    facebook: { name: "Facebook", desc: "Téléchargez des vidéos Facebook publiques en HD et SD." },
-                    youtube: { name: "YouTube", desc: "Récupérez des vidéos YouTube ou convertissez-les en MP3." }
-                }
-            }
-        };
-
-        // --- 2. إدارة مفاتيح الـ API الذكية المدمجة بشكل حقيقي وفعّال ---
+        // --- 1. إعدادات الـ API والمفاتيح الخاصة بك ---
+        // ضع هنا مفاتيح الـ API لكل منصة لاحقاً عند توفرها لديك
         const API_KEYS = {
-            instagram: "9331dd2606mshd01c648934b10a7p10504ajsn8e9de83b2052",
-            tiktok: "9331dd2606mshd01c648934b10a7p10504ajsn8e9de83b2052",
-            facebook: "9331dd2606mshd01c648934b10a7p10504ajsn8e9de83b2052",
-            youtube: "9331dd2606mshd01c648934b10a7p10504ajsn8e9de83b2052"
+            instagram: "YOUR_INSTAGRAM_API_KEY_HERE",
+            tiktok: "YOUR_TIKTOK_API_KEY_HERE",
+            facebook: "YOUR_FACEBOOK_API_KEY_HERE",
+            youtube: "YOUR_YOUTUBE_API_KEY_HERE",
+            twitter: "YOUR_TWITTER_API_KEY_HERE"
         };
 
-        // روابط الـ API المعتمدة على RapidAPI لكل شبكة اجتماعية
+        // الروابط الافتراضية للخدمات الخارجية (APIs) التي تسهل تنزيل الميديا
+        // يمكنك تعديلها بحسب الخدمة التي ستشتري منها الـ API (مثل RapidAPI)
         const API_ENDPOINTS = {
             instagram: "https://instagram-downloader-download-instagram-videos-stories.p.rapidapi.com/index",
             tiktok: "https://tiktok-downloader-download-tiktok-videos-without-watermark.p.rapidapi.com/index",
             facebook: "https://facebook-downloader.p.rapidapi.com/download",
-            youtube: "https://youtube-mp36.p.rapidapi.com/dl"
+            youtube: "https://youtube-mp36.p.rapidapi.com/dl",
+            twitter: "https://twitter-video-downloader.p.rapidapi.com/api"
         };
 
-        // الحالات الافتراضية للبرنامج
-        let currentLanguage = 'ar';
-        let currentPlatform = 'instagram';
+        // --- 2. التحكم بالحالة الحالية للنظام ---
+        let currentPlatform = 'instagram'; // المنصة الافتراضية عند الفتح
 
-        const platformStyles = {
+        // تفاصيل وإعدادات واجهة المستخدم لكل منصة
+        const platformConfig = {
             instagram: {
+                name: 'إنستغرام',
                 colorClass: 'text-pink-500',
                 bgGradient: 'from-pink-500 to-rose-500',
                 icon: 'fa-brands fa-instagram',
-                placeholder: 'https://www.instagram.com/p/'
+                placeholder: 'https://www.instagram.com/p/CgK7abcM9d-/',
+                desc: 'تحميل الفيديوهات، الريلز (Reels)، والصور بجميع الجودات المتوفرة.'
             },
             tiktok: {
+                name: 'تيك توك',
                 colorClass: 'text-black dark:text-white',
-                bgGradient: 'from-slate-950 to-slate-800 dark:from-slate-800 dark:to-slate-700',
+                bgGradient: 'from-slate-900 to-slate-700 dark:from-slate-800 dark:to-slate-600',
                 icon: 'fa-brands fa-tiktok',
-                placeholder: 'https://www.tiktok.com/'
+                placeholder: 'https://www.tiktok.com/@username/video/1234567890123456789',
+                desc: 'تحميل فيديوهات تيك توك بدون العلامة المائية الأصلية (No Watermark).'
             },
             facebook: {
+                name: 'فيسبوك',
                 colorClass: 'text-blue-600',
                 bgGradient: 'from-blue-600 to-indigo-600',
                 icon: 'fa-brands fa-facebook',
-                placeholder: 'https://www.facebook.com/'
+                placeholder: 'https://www.facebook.com/watch/?v=123456789012345',
+                desc: 'تحميل فيديوهات الفيسبوك العامة بجودة عالية HD وجودة عادية SD.'
             },
             youtube: {
+                name: 'يوتيوب',
                 colorClass: 'text-red-600',
                 bgGradient: 'from-red-600 to-rose-600',
                 icon: 'fa-brands fa-youtube',
-                placeholder: 'https://www.youtube.com/watch?v='
+                placeholder: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                desc: 'تحميل الفيديوهات بجودات متعددة أو استخراج الصوت بصيغة MP3.'
+            },
+            twitter: {
+                name: 'تويتر (X)',
+                colorClass: 'text-sky-500',
+                bgGradient: 'from-sky-500 to-blue-600',
+                icon: 'fa-brands fa-x-twitter',
+                placeholder: 'https://twitter.com/user/status/1234567890123456789',
+                desc: 'تحميل الفيديوهات والصور المتحركة (GIF) من التغريدات بجميع الجودات.'
             }
         };
 
-        // --- 3. دالة تغيير اللغة الفورية (UI Switcher) ---
-        function changeLanguage(lang) {
-            currentLanguage = lang;
-            const dict = dictionary[lang];
-
-            // تغيير اتجاه الصفحة ونمط المحاذاة والخطوط
-            if (lang === 'ar') {
-                document.documentElement.dir = 'rtl';
-                document.documentElement.lang = 'ar';
-                document.body.classList.remove('dir-ltr');
-                document.body.classList.add('dir-rtl');
-                // تغيير اتجاه أيقونة الرابط في صندوق الإدخال
-                document.getElementById('link-icon-dir').style.right = "0px";
-                document.getElementById('link-icon-dir').style.left = "auto";
-                document.getElementById('link-icon-dir').style.paddingRight = "1rem";
-                document.getElementById('link-icon-dir').style.paddingLeft = "0px";
-                document.getElementById('video-url').style.paddingRight = "3rem";
-                document.getElementById('video-url').style.paddingLeft = "1rem";
-            } else {
-                document.documentElement.dir = 'ltr';
-                document.documentElement.lang = lang;
-                document.body.classList.remove('dir-rtl');
-                document.body.classList.add('dir-ltr');
-                // تغيير اتجاه أيقونة الرابط في صندوق الإدخال
-                document.getElementById('link-icon-dir').style.left = "0px";
-                document.getElementById('link-icon-dir').style.right = "auto";
-                document.getElementById('link-icon-dir').style.paddingLeft = "1rem";
-                document.getElementById('link-icon-dir').style.paddingRight = "0px";
-                document.getElementById('video-url').style.paddingLeft = "3rem";
-                document.getElementById('video-url').style.paddingRight = "1rem";
-            }
-
-            // تطبيق الترجمات على النصوص الأساسية في الصفحة
-            document.getElementById('logo-text').innerText = dict.logoText;
-            document.getElementById('hero-title').innerText = dict.heroTitle;
-            document.getElementById('hero-desc').innerText = dict.heroDesc;
-            document.getElementById('platform-tool-prefix').innerText = dict.platformToolPrefix;
-            document.getElementById('input-label').innerText = dict.inputLabel;
-            document.getElementById('btn-fetch-text').innerText = dict.btnFetch;
-            document.getElementById('btn-clear-text').innerText = dict.btnClear;
-            document.getElementById('loading-text').innerText = dict.loading;
-            document.getElementById('loading-sub').innerText = dict.loadingSub;
-            document.getElementById('error-title').innerText = dict.errorTitle;
-            document.getElementById('error-message').innerText = dict.errorMessage;
-            document.getElementById('result-ready-text').innerText = dict.resultReady;
-            document.getElementById('lbl-duration').innerText = dict.duration;
-            document.getElementById('lbl-views').innerText = dict.views;
-            document.getElementById('lbl-download-options').innerText = dict.downloadOptions;
-            document.getElementById('step1-title').innerText = dict.step1Title;
-            document.getElementById('step1-desc').innerText = dict.step1Desc;
-            document.getElementById('step2-title').innerText = dict.step2Title;
-            document.getElementById('step2-desc').innerText = dict.step2Desc;
-            document.getElementById('step3-title').innerText = dict.step3Title;
-            document.getElementById('step3-desc').innerText = dict.step3Desc;
-            document.getElementById('footer-text').innerHTML = dict.footerText;
-
-            // تحديث تبويبات المنصات لغوياً
-            const tabs = ['instagram', 'tiktok', 'facebook', 'youtube'];
-            tabs.forEach(tab => {
-                const tabElement = document.getElementById(`tab-${tab}`);
-                if (tabElement) {
-                    tabElement.querySelector('.tab-label').innerText = dict.platforms[tab].name;
-                }
-            });
-
-            // تحديث المنصة النشطة حالياً
-            switchPlatform(currentPlatform);
-        }
-
-        // --- 4. تبديل المنصات الفعالة ---
+        // --- 3. تبديل المنصات ---
         function switchPlatform(platform) {
             currentPlatform = platform;
-            const style = platformStyles[platform];
-            const dict = dictionary[currentLanguage];
+            const config = platformConfig[platform];
 
-            // مسح كلاسات النشط عن جميع التبويبات
+            // إزالة التنسيق النشط من جميع الأزرار
             document.querySelectorAll('.platform-tab').forEach(tab => {
-                tab.className = 'platform-tab flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300';
+                tab.className = 'platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all duration-300';
             });
 
-            // تطبيق الكلاس النشط للتبويب المحدد
+            // إضافة التنسيق النشط للزر المختار
             const activeTab = document.getElementById(`tab-${platform}`);
             if (activeTab) {
-                activeTab.className = `platform-tab flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r ${style.bgGradient} text-white shadow-md`;
+                activeTab.className = `platform-tab flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r ${config.bgGradient} text-white shadow-md`;
             }
 
-            // تحديث معلومات الهيدر والوصف الداخلي
-            document.getElementById('platform-name').innerText = dict.platforms[platform].name;
-            document.getElementById('platform-name').className = style.colorClass;
-            document.getElementById('platform-desc').innerText = dict.platforms[platform].desc;
-            document.getElementById('video-url').placeholder = style.placeholder;
-
+            // تحديث محتوى واجهة المستخدم
+            document.getElementById('platform-name').innerText = config.name;
+            document.getElementById('platform-name').className = config.colorClass;
+            document.getElementById('platform-desc').innerText = config.desc;
+            document.getElementById('video-url').placeholder = config.placeholder;
+            
             const iconContainer = document.getElementById('platform-icon-container');
-            iconContainer.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl bg-gradient-to-r ${style.bgGradient}`;
-            document.getElementById('platform-header-icon').className = style.icon;
+            iconContainer.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-white text-2xl bg-gradient-to-r ${config.bgGradient}`;
+            
+            document.getElementById('platform-header-icon').className = config.icon;
 
+            // إعادة تصفير المدخلات والنتائج عند الانتقال
             clearInput();
             hideStates();
         }
 
-        // مسح خانة الإدخال
+        // مسح الحقل
         function clearInput() {
             document.getElementById('video-url').value = '';
         }
 
-        // إخفاء بطاقات الاستجابة
+        // إخفاء كل نوافذ العرض الجانبية
         function hideStates() {
             document.getElementById('loading-state').classList.add('hidden');
             document.getElementById('error-state').classList.add('hidden');
             document.getElementById('result-state').classList.add('hidden');
         }
 
-        // --- 5. معالجة عمليات التحميل باستخدام مفاتيح الـ API المعتمدة ---
+        // --- 4. معالجة طلب التحميل الفعلي وعملية جلب البيانات ---
         async function handleDownload(event) {
             event.preventDefault();
             const url = document.getElementById('video-url').value.trim();
@@ -528,161 +414,172 @@
             document.getElementById('loading-state').classList.remove('hidden');
 
             try {
+                // الفحص لمعرفة ما إذا كانت مفاتيح الـ API قد تم إدخالها بالفعل أم هي الافتراضية
                 const currentApiKey = API_KEYS[currentPlatform];
-                
-                // نقوم بالاستدعاء الفعلي الفوري للـ API بفضل تزويدنا بالمفاتيح المباشرة
-                await makeRealApiCall(url, currentPlatform, currentApiKey);
+                const isDefaultKey = currentApiKey.includes("YOUR_") || currentApiKey === "";
+
+                if (isDefaultKey) {
+                    // محاكاة استجابة الخادم لغرض العرض التجريبي والجمالي للمستخدم (Demo Mode)
+                    await new Promise(resolve => setTimeout(resolve, 1800)); // تأخير مصطنع محاكي للواقع
+                    displayDemoResult(url, currentPlatform);
+                } else {
+                    // استدعاء حقيقي للـ API في حال قمت بوضع مفاتيحك الخاصة
+                    await makeRealApiCall(url, currentPlatform, currentApiKey);
+                }
             } catch (error) {
-                console.error("Fetch Error: ", error);
-                
-                // في حال وجود أي عائق في الـ API، نوفر خيار محاكاة مرن لتجربة الواجهة (Graceful Demo Fallback)
-                showFallbackOption(url, currentPlatform);
+                console.error("Error fetching video data:", error);
+                showError("حدث خطأ أثناء معالجة طلبك. يرجى التحقق من صحة الرابط أو تجربة خدمة أخرى.");
             }
         }
 
-        // عرض نافذة الخطأ
-        function showError(message = "") {
+        // عرض رسالة الخطأ
+        function showError(msg) {
             hideStates();
-            const dict = dictionary[currentLanguage];
-            if (message) {
-                document.getElementById('error-message').innerText = message;
-            } else {
-                document.getElementById('error-message').innerText = dict.errorMessage;
-            }
+            document.getElementById('error-message').innerText = msg;
             document.getElementById('error-state').classList.remove('hidden');
         }
 
-        // تقديم بديل مرن للمستخدم لتجربة الواجهة إذا واجهت الـ API مشكلة في الرد
-        function showFallbackOption(url, platform) {
+        // عرض النتيجة التجريبية (Demo Mode) عندما لا تتوفر مفاتيح الـ API حقيقية بعد
+        function displayDemoResult(url, platform) {
             hideStates();
-            const dict = dictionary[currentLanguage];
             
-            // تخصيص رسالة خطأ ذكية مع توفير زر لتجربة الوضع التجريبي (Sandbox Demo Mode)
-            document.getElementById('error-title').innerText = dict.errorTitle;
-            document.getElementById('error-message').innerHTML = `
-                ${dict.errorMessage} 
-                <br><br>
-                <button onclick="displayDemoResult('${url}', '${platform}')" class="mt-2 text-xs font-bold px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl transition-all shadow-md">
-                    💡 تشغيل ديمو تجريبي للمعاينة (Demo Mode)
-                </button>
+            // تخصيص بيانات تجريبية تحاكي المنشور الفعلي
+            const config = platformConfig[platform];
+            document.getElementById('result-platform').innerText = config.name;
+            document.getElementById('result-platform').className = `px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 uppercase`;
+            
+            document.getElementById('video-title').innerText = `فيديو تم جلبه بنجاح من منصة ${config.name} (${new URL(url).hostname})`;
+            document.getElementById('video-duration').innerText = "01:24";
+            document.getElementById('video-views').innerText = "14,520";
+            
+            // تغيير الصورة المصغرة للتوضيح
+            let thumbUrl = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500";
+            if (platform === 'instagram') thumbUrl = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500";
+            else if (platform === 'tiktok') thumbUrl = "https://images.unsplash.com/photo-1598257006458-087169a1f08d?w=500";
+            else if (platform === 'facebook') thumbUrl = "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500";
+            else if (platform === 'youtube') thumbUrl = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500";
+            else if (platform === 'twitter') thumbUrl = "https://images.unsplash.com/photo-1611605698335-8b15d27e03f9?w=500";
+            
+            document.getElementById('video-thumbnail').src = thumbUrl;
+
+            // توليد روابط تحميل تجريبية (تؤدي لنفس الملف أو عينة فيديو للتجربة)
+            const demoVideoUrl = "https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-background-1611-large.mp4";
+            
+            const linksContainer = document.getElementById('download-links-container');
+            linksContainer.innerHTML = `
+                <a href="${demoVideoUrl}" target="_blank" class="flex items-center justify-between p-3.5 bg-green-600 hover:bg-green-700 text-white rounded-2xl transition-all font-semibold text-sm shadow-md shadow-green-500/20">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تحميل جودة عالية HD</span>
+                    </span>
+                    <span class="text-xs bg-black/20 px-2 py-0.5 rounded">MP4</span>
+                </a>
+                <a href="${demoVideoUrl}" target="_blank" class="flex items-center justify-between p-3.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-2xl transition-all font-semibold text-sm">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تحميل جودة عادية SD</span>
+                    </span>
+                    <span class="text-xs bg-black/10 dark:bg-black/20 px-2 py-0.5 rounded">MP4</span>
+                </a>
             `;
-            document.getElementById('error-state').classList.remove('hidden');
+
+            document.getElementById('result-state').classList.remove('hidden');
         }
 
-        // خوارزمية ذكية وعميقة تقوم بمسح رد الـ API واستخراج جميع روابط التحميل المفيدة تلقائياً
-        function extractDownloadUrls(data) {
-            let urls = [];
-            
-            function search(obj) {
-                if (!obj) return;
-                if (typeof obj === 'string') {
-                    if (obj.startsWith('http://') || obj.startsWith('https://')) {
-                        // التحقق من صحة لاحقة الرابط
-                        if (obj.includes('.mp4') || obj.includes('.mp3') || obj.includes('video') || obj.includes('playback') || obj.includes('delivery')) {
-                            urls.push({ url: obj, label: obj.includes('.mp3') ? 'MP3 Audio' : 'MP4 Video' });
-                        }
-                    }
-                    return;
-                }
-                if (typeof obj === 'object') {
-                    // التحقق من الحقول المباشرة الشائعة في الـ APIs
-                    const directKeys = ['play', 'hd', 'sd', 'video', 'url', 'link', 'download', 'nowatermark', 'links'];
-                    for (let key of directKeys) {
-                        if (obj[key] && typeof obj[key] === 'string' && obj[key].startsWith('http')) {
-                            let label = key.toUpperCase();
-                            if (label === 'PLAY' || label === 'NOWATERMARK') label = 'HD (No Watermark)';
-                            urls.push({ url: obj[key], label: label });
-                        }
-                    }
-                    for (let k in obj) {
-                        search(obj[k]);
-                    }
-                }
-            }
-            
-            search(data);
-            
-            // إزالة المكرر
-            const uniqueUrls = [];
-            const seen = new Set();
-            for (let item of urls) {
-                if (!seen.has(item.url)) {
-                    seen.add(item.url);
-                    uniqueUrls.push(item);
-                }
-            }
-            return uniqueUrls;
-        }
-
-        // استدعاء حقيقي للـ API مع تمرير الـ Keys المباشرة
+        // --- 5. الهيكل الفعلي لاستدعاء الـ APIs الخارجية عند وضع المفاتيح ---
         async function makeRealApiCall(url, platform, apiKey) {
             const endpoint = API_ENDPOINTS[platform];
+            let response, data;
+
+            // إعدادات الـ Header لطلبات RapidAPI الشائعة
             const headers = {
                 'X-RapidAPI-Key': apiKey,
                 'X-RapidAPI-Host': new URL(endpoint).hostname
             };
 
-            let requestUrl = `${endpoint}?url=${encodeURIComponent(url)}`;
-            
-            // تخصيص بارامتر الاستعلام بحسب متطلبات يوتيوب
-            if (platform === 'youtube') {
-                const videoId = getVideoId(url);
-                if (!videoId) throw new Error("Invalid YouTube URL");
-                requestUrl = `${endpoint}?id=${videoId}`;
+            switch(platform) {
+                case 'instagram':
+                    // مثال لطلب RapidAPI الخاص بإنستغرام
+                    response = await fetch(`${endpoint}?url=${encodeURIComponent(url)}`, { method: 'GET', headers });
+                    data = await response.json();
+                    if (data && data.url) {
+                        displayRealResult(data.title || "فيديو إنستغرام", data.url, data.thumbnail, "Instagram", "0:30");
+                    } else {
+                        throw new Error("No media found");
+                    }
+                    break;
+
+                case 'tiktok':
+                    // مثال لطلب تيك توك
+                    response = await fetch(`${endpoint}?url=${encodeURIComponent(url)}`, { method: 'GET', headers });
+                    data = await response.json();
+                    if (data && data.video) {
+                        displayRealResult(data.title || "فيديو تيك توك", data.video, data.cover, "TikTok", "0:15");
+                    } else {
+                        throw new Error("No video found");
+                    }
+                    break;
+
+                case 'facebook':
+                    // مثال لطلب فيسبوك
+                    response = await fetch(`${endpoint}?url=${encodeURIComponent(url)}`, { method: 'GET', headers });
+                    data = await response.json();
+                    if (data && data.links) {
+                        displayRealResult(data.title || "فيديو فيسبوك", data.links['HD'] || data.links['SD'], data.thumbnail, "Facebook");
+                    } else {
+                        throw new Error("No video found");
+                    }
+                    break;
+
+                case 'youtube':
+                    // مثال لطلب يوتيوب
+                    response = await fetch(`${endpoint}?id=${getVideoId(url)}`, { method: 'GET', headers });
+                    data = await response.json();
+                    if (data && data.link) {
+                        displayRealResult(data.title || "فيديو يوتيوب", data.link, data.thumb, "YouTube");
+                    } else {
+                        throw new Error("No format found");
+                    }
+                    break;
+
+                case 'twitter':
+                    // مثال لطلب تويتر
+                    response = await fetch(`${endpoint}?url=${encodeURIComponent(url)}`, { method: 'GET', headers });
+                    data = await response.json();
+                    if (data && data.videos) {
+                        displayRealResult("فيديو تويتر / X", data.videos[0].url, data.thumbnail, "Twitter");
+                    } else {
+                        throw new Error("No video found");
+                    }
+                    break;
             }
+        }
 
-            let response = await fetch(requestUrl, { method: 'GET', headers });
+        // عرض النتائج الحقيقية المجلوبة من الـ API المبرمج
+        function displayRealResult(title, downloadUrl, thumbnail, platformName, duration = "غير محدد") {
+            hideStates();
             
-            if (!response.ok) {
-                throw new Error(`API returned status: ${response.status}`);
-            }
-
-            let data = await response.json();
-
-            if (data) {
-                hideStates();
-                
-                // استخلاص البيانات عبر محرك الفلترة الذكي الخاص بنا
-                const title = data.title || data.description || "Social Video File";
-                const extracted = extractDownloadUrls(data);
-                const thumbnail = data.thumbnail || data.cover || data.thumb || "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500";
-
-                if (extracted.length === 0) {
-                    throw new Error("No download link parsed");
-                }
-
-                // عرض النتيجة الحقيقية فوراً
-                document.getElementById('result-platform-badge').innerText = platform.toUpperCase();
-                document.getElementById('video-title').innerText = title;
+            document.getElementById('result-platform').innerText = platformName;
+            document.getElementById('video-title').innerText = title;
+            document.getElementById('video-duration').innerText = duration;
+            document.getElementById('video-views').innerText = "تم الجلب بنجاح";
+            if (thumbnail) {
                 document.getElementById('video-thumbnail').src = thumbnail;
-                document.getElementById('video-thumbnail').classList.remove('animate-pulse');
-                document.getElementById('video-duration').innerText = data.duration || "N/A";
-                document.getElementById('video-views').innerText = data.views || "N/A";
-
-                const linksContainer = document.getElementById('download-links-container');
-                linksContainer.innerHTML = '';
-
-                extracted.forEach((item, index) => {
-                    const isMain = index === 0;
-                    const btnClass = isMain 
-                        ? "flex items-center justify-between p-3.5 bg-green-600 hover:bg-green-700 text-white rounded-2xl transition-all font-semibold text-sm shadow-md shadow-green-500/20"
-                        : "flex items-center justify-between p-3.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-2xl transition-all font-semibold text-sm";
-                    
-                    linksContainer.innerHTML += `
-                        <a href="${item.url}" target="_blank" download class="${btnClass}">
-                            <span class="flex items-center gap-2">
-                                <i class="fa-solid fa-download"></i>
-                                <span>${item.label}</span>
-                            </span>
-                            <span class="text-xs bg-black/20 text-white px-2 py-0.5 rounded">MP4</span>
-                        </a>
-                    `;
-                });
-
-                document.getElementById('result-state').classList.remove('hidden');
-            } else {
-                throw new Error("No data");
             }
+
+            const linksContainer = document.getElementById('download-links-container');
+            // نضع رابط التحميل الحقيقي هنا
+            linksContainer.innerHTML = `
+                <a href="${downloadUrl}" target="_blank" download class="flex items-center justify-between p-3.5 bg-green-600 hover:bg-green-700 text-white rounded-2xl transition-all font-semibold text-sm shadow-md shadow-green-500/20">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تحميل مباشر</span>
+                    </span>
+                    <span class="text-xs bg-black/20 px-2 py-0.5 rounded">تحميل</span>
+                </a>
+            `;
+
+            document.getElementById('result-state').classList.remove('hidden');
         }
 
         // مساعدة لجلب رقم الـ ID لفيديوهات يوتيوب
@@ -692,55 +589,12 @@
             return (match && match[2].length === 11) ? match[2] : null;
         }
 
-        // عرض محتوى تجريبي متكامل بلغات متعددة في حال غياب الاتصال أو انتهاء باقة الـ API
-        function displayDemoResult(url, platform) {
-            hideStates();
-            const dict = dictionary[currentLanguage];
-            const style = platformStyles[platform];
-
-            document.getElementById('result-platform-badge').innerText = dict.platforms[platform].name;
-            document.getElementById('result-platform-badge').className = `px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 uppercase`;
-            
-            document.getElementById('video-title').innerText = `${dict.platforms[platform].name} - Demo Media (${new URL(url).hostname})`;
-            document.getElementById('video-duration').innerText = "01:45";
-            document.getElementById('video-views').innerText = "350K+";
-
-            let defaultThumb = "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500";
-            if (platform === 'youtube') defaultThumb = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500";
-            else if (platform === 'tiktok') defaultThumb = "https://images.unsplash.com/photo-1598257006458-087169a1f08d?w=500";
-            else if (platform === 'facebook') defaultThumb = "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500";
-            
-            document.getElementById('video-thumbnail').src = defaultThumb;
-            document.getElementById('video-thumbnail').classList.remove('animate-pulse');
-
-            const mockUrl = "https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-background-1611-large.mp4";
-            const linksContainer = document.getElementById('download-links-container');
-            
-            linksContainer.innerHTML = `
-                <a href="${mockUrl}" target="_blank" download class="flex items-center justify-between p-3.5 bg-green-600 hover:bg-green-700 text-white rounded-2xl transition-all font-semibold text-sm shadow-md shadow-green-500/20">
-                    <span class="flex items-center gap-2">
-                        <i class="fa-solid fa-download"></i>
-                        <span>${dict.highQuality}</span>
-                    </span>
-                    <span class="text-xs bg-black/20 px-2 py-0.5 rounded">MP4</span>
-                </a>
-                <a href="${mockUrl}" target="_blank" download class="flex items-center justify-between p-3.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-2xl transition-all font-semibold text-sm">
-                    <span class="flex items-center gap-2">
-                        <i class="fa-solid fa-download"></i>
-                        <span>${dict.lowQuality}</span>
-                    </span>
-                    <span class="text-xs bg-black/10 dark:bg-black/20 px-2 py-0.5 rounded">MP4</span>
-                </a>
-            `;
-
-            document.getElementById('result-state').classList.remove('hidden');
-        }
-
-        // --- 6. نظام التحكم بالمظهر الداكن والفاتح ---
+        // --- 6. التحكم بالوضع المظلم والنهاري (Theme Toggle) ---
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
         const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
+        // التحقق من الإعداد الافتراضي للجهاز أو التخزين السابق
         if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
             themeToggleLightIcon.classList.remove('hidden');
@@ -750,9 +604,11 @@
         }
 
         themeToggleBtn.addEventListener('click', function() {
+            // تبديل أيقونات الشمس والقمر
             themeToggleDarkIcon.classList.toggle('hidden');
             themeToggleLightIcon.classList.toggle('hidden');
 
+            // إذا كان الوضع مظلماً بالفعل
             if (document.documentElement.classList.contains('dark')) {
                 document.documentElement.classList.remove('dark');
                 localStorage.setItem('color-theme', 'light');
@@ -760,11 +616,6 @@
                 document.documentElement.classList.add('dark');
                 localStorage.setItem('color-theme', 'dark');
             }
-        });
-
-        // تشغيل اللغة الافتراضية عند التحميل لأول مرة
-        window.addEventListener('DOMContentLoaded', () => {
-            changeLanguage('ar');
         });
     </script>
 </body>
